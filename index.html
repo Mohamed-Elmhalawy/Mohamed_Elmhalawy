@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohamed Elmhalawy | Cybersecurity Portfolio</title>
+    <meta name="description"
+        content="Cybersecurity trainee & penetration tester. Experienced in ethical hacking, DFIR, and competitive programming. Top 2% on TryHackMe, ITI DFIR Bootcamp graduate, and NTI Ethical Hacking trainee." />
+    <meta name="theme-color" content="#0a0f14" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:title" content="Mohamed Elmhalawy | Cybersecurity Portfolio" />
+    <meta property="og:description"
+        content="Cybersecurity trainee & penetration tester. Hands-on experience in ethical hacking, DFIR, and competitive programming." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="your-image-link.png" />
+    <meta property="og:url" content="https://your-portfolio-link.com" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mohamed Elmhalawy | Cybersecurity Portfolio" />
+    <meta name="twitter:description"
+        content="Cybersecurity trainee & penetration tester with hands-on experience in ethical hacking and DFIR." />
+    <meta name="twitter:image" content="your-image-link.png" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS (shared theme) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: { 900: '#0a0f14', 800: '#0f1720', 700: '#111827' },
+                        neon: { 400: '#33ff99', 500: '#22ffaa' }
+                    },
+                    boxShadow: { glow: '0 0 0 2px rgba(51,255,153,0.15), 0 0 24px rgba(51,255,153,0.20)' },
+                    fontFamily: { display: ['Inter', 'system-ui', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .active-tab {
+            color: #33ff99
+        }
+
+
+        .matrix-bg:before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: .06;
+            background-image: linear-gradient(to bottom, transparent 0 95%, rgba(51, 255, 153, .4) 100%), linear-gradient(90deg, transparent 0 95%, rgba(51, 255, 153, .35) 100%);
+            background-size: 100% 28px, 28px 100%;
+            mask-image: radial-gradient(70% 60% at 50% 40%, black 55%, transparent 100%)
+        }
+
+        .reveal {
+            transform: translateY(16px);
+            opacity: 0;
+            transition: all .6s ease
+        }
+
+        .reveal.show {
+            transform: translateY(0);
+            opacity: 1
+        }
+
+        .pill {
+            padding: .35rem .6rem;
+            border-radius: .6rem;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .04);
+            font-size: .75rem
+        }
+    </style>
+
+
+
+</head>
+
+<body
+    class="bg-gradient-to-b from-[#0C2E0C] via-[#064C33] to-[#000000]  text-slate-200 font-display selection:bg-neon-500/20 selection:text-slate-50">
+
+    <header id="main-header"
+        class="sticky top-0 z-50 backdrop-blur-md bg-transparent border-b border-white/10 transition-colors duration-500">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-extrabold tracking-tight">
+                <span class="text-neon-400">Mohamed</span> Elmhalawy
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm">
+                <a href="#home" class="hover:text-neon-400 active-tab">Home</a>
+                <a href="#projects" class="hover:text-neon-400">Projects</a>
+                <a href="#writeups" class="hover:text-neon-400">Write-ups</a>
+                <a href="#services" class="hover:text-neon-400">Services</a>
+                <a href="#socials" class="hover:text-neon-400">Socials</a>
+                <a href="assets/CV/Mohamed_Elmhalawy_CV.pdf"
+                    class="px-3 py-1.5 rounded-xl bg-neon-500/10 text-white font-semibold hover:bg-green-500/10 transition text-green-400 border border-green-500/30">
+                    Download CV
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <script>
+        const header = document.getElementById('main-header');
+        const firstSection = document.querySelector('#home'); // ID of your first section
+        const sectionHeight = firstSection.offsetHeight;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > sectionHeight - 100) { // adjust -100 if needed
+                header.classList.add('bg-[#0C2E0C]/90');
+            } else {
+                header.classList.remove('bg-[#0C2E0C]/90');
+            }
+        });
+    </script>
+
+
+
+    <!-- Main -->
+    <section id="home" class="relative overflow-hidden reveal ">
+        <div class="absolute inset-0 matrix-bg"></div>
+        <div class="max-w-6xl mx-auto px-4 py-24 md:py-32">
+            <div class="grid md:grid-cols-12 gap-10 items-center">
+
+                <!-- Left: Intro -->
+                <div class="md:col-span-7 reveal -mt-10">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight m-0">
+                        Cybersecurity Trainee<span class="text-neon-400"> •</span> Red <span class="text-neon-400">
+                            &</span> Blue Teaming Experience
+                    </h1>
+
+                    <!-- Badges -->
+
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 reveal">
+                        <!-- DFIR -->
+                        <div
+                            class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                            <div
+                                class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon-400/20 border border-neon-400">
+                                <!-- Search Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-neon-400" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-neon-400">DFIR</p>
+                                <p class="text-xs text-slate-300">CyberTalents</p>
+                            </div>
+                        </div>
+
+                        <!-- Ethical Hacking -->
+                        <div
+                            class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                            <div
+                                class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon-400/20 border border-neon-400">
+                                <!-- Shield Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-neon-400" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-neon-400">Ethical Hacking</p>
+                                <p class="text-xs text-slate-300">NTI</p>
+                            </div>
+                        </div>
+
+                        <!-- TryHackMe -->
+                        <div
+                            class="flex items-center gap-3 p-4 rounded-xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                            <div
+                                class="w-10 h-10 flex items-center justify-center rounded-lg bg-neon-400/20 border border-neon-400">
+                                <!-- Trophy Icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-neon-400" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M8 21h8m-4-4v4m6-16h2a2 2 0 0 1 2 2c0 5.523-4.477 10-10 10S2 12.523 2 7a2 2 0 0 1 2-2h2" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-neon-400">Top 2%</p>
+                                <p class="text-xs text-slate-300">TryHackMe</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Intro Text -->
+                    <p class="mt-5 text-slate-300 max-w-2xl text-justify reveal">
+                        A computer science graduate specializing in information security with hands-on experience in
+                        ethical hacking, penetration testing, digital forensics, and incident response. Ranked in the
+                        top 2% on TryHackMe, I have completed internships at ITI and NTI, obtained CEH training, and
+                        joined the DFIR boot camp from CyberTalents and ITI. I am currently part of the Digital Egypt
+                        Pioneers Initiative (DEPI), focusing on cybersecurity incident response analysts.
+                    </p>
+                </div>
+
+                <!-- Right: Image -->
+                <!-- <div class="md:col-span-5 -mt-12 reveal">
+                    <div class="flex justify-center md:justify-end">
+                        <div
+                            class="w-80 h-80 rounded-full border-4 border-green-500 overflow-hidden transition duration-200 ease-in-out shadow-lg -mt-12">
+                            <img src="assets/images/mohamed_elmhalawy_profile.jpeg" alt="Profile"
+                                class="w-full h-full object-cover scale-100 transition duration-200 ease-in-out">
+                        </div>
+                    </div>
+
+                </div> -->
+
+
+                <!-- Right: Image -->
+                <div class="md:col-span-5 -mt-12 reveal relative">
+                    <div class="flex justify-center md:justify-end">
+                        <div
+                            class="w-80 h-80 rounded-full border-4 border-green-500 overflow-hidden transition duration-200 ease-in-out shadow-lg -mt-12">
+                            <img src="assets/images/mohamed_elmhalawy_profile.jpeg" alt="Profile"
+                                class="w-full h-full object-cover scale-100 transition duration-200 ease-in-out">
+                        </div>
+                    </div>
+
+                    <!-- TryHackMe Badge iframe -->
+                    <div class="absolute right-0 mt-8">
+                        <iframe src="https://tryhackme.com/api/v2/badges/public-profile?userPublicId=3413287"
+                            style="border:none; width:329px; height:120px;"></iframe>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Projects (real ones with screenshots) -->
+    <section id="projects" class="py-20 border-t border-white/5 reveal">
+        <div class="absolute inset-0 matrix-bg"></div>
+        <div class="max-w-6xl mx-auto px-4 text-center reveal">
+            <!-- Title -->
+            <h2 class="text-3xl md:text-4xl font-bold reveal">
+                Projects
+            </h2>
+            <p class="mt-3 text-slate-300 max-w-2xl mx-auto reveal">
+                A selection of my work demonstrating practical applications and problem-solving.
+            </p>
+
+            <!-- Cards -->
+            <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+
+                <!-- Rased -->
+                <article
+                    class="group rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition overflow-hidden text-left reveal">
+                    <div class="aspect-video rounded-xl overflow-hidden border border-white/10">
+                        <img src="assets/projects/rased_project.png" alt="Rased Screenshot"
+                            class="w-full h-full object-cover group-hover:opacity-90 transition" />
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold">Rased</h3>
+                        <p class="mt-2 text-sm text-slate-300">
+                            Financial tracking web application with AI-based recommendations and smart insights
+                            dashboard.
+                        </p>
+
+                        <div class="mt-3 flex gap-2 text-xs flex-wrap">
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">Web
+                                Development</span>
+
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">AI</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">Financial
+                                Analytics</span>
+                        </div>
+
+                        <a href="https://github.com/Mohamed-Adel23/Rased-API" target="_blank" rel="noopener"
+                            class="mt-4 inline-block text-sm text-neon-400 hover:underline">Repo →</a>
+                    </div>
+                </article>
+
+                <!-- Tiki Taka -->
+                <article
+                    class="group rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition overflow-hidden text-left reveal">
+                    <div class="aspect-video rounded-xl overflow-hidden border border-white/10">
+                        <img src="assets/projects/tiki_taka_project.png" alt="Tiki Taka Screenshot"
+                            class="w-full h-full object-cover group-hover:opacity-90 transition" />
+                    </div>
+
+                    <div class="p-6">
+                        <h3 class="text-lg font-semibold">Tiki Taka</h3>
+                        <p class="mt-2 text-sm text-slate-300">
+                            Sports facility booking platform for football, basketball, tennis, and swimming venues.
+                        </p>
+
+                        <div class="mt-3 flex gap-2 text-xs flex-wrap">
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">JavaScript</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">ASP.NET</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">Bootstrap</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">C#</span>
+                        </div>
+
+                        <a href="https://github.com/Mohamed-Elmhalawy/Tiki-Taka" target="_blank" rel="noopener"
+                            class="mt-4 inline-block text-sm text-neon-400 hover:underline">Repo →</a>
+                    </div>
+                </article>
+            </div>
+
+            <!-- GitHub Profile -->
+            <div class="mt-10">
+                <a href="https://github.com/Mohamed-Elmhalawy" target="_blank" rel="noopener"
+                    class="inline-block px-6 py-3 rounded-2xl bg-neon-400 text-base-900 font-semibold shadow-[0_8px_30px_rgba(34,255,170,0.12)] hover:shadow-glow transition">
+                    See all on GitHub →
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- CTF Write-ups Preview (kept minimal) -->
+    <section id="writeups" class="py-20 border-t border-white/5 reveal">
+        <div class="absolute inset-0 matrix-bg"></div>
+        <div class="max-w-6xl mx-auto px-4 text-center reveal">
+            <!-- Title -->
+            <h2 class="text-3xl md:text-4xl font-bold reveal">
+                CTF Write-ups
+            </h2>
+            <p class="mt-3 text-slate-300 max-w-2xl mx-auto">
+                Some of my CTF write-ups highlight challenges I've solved.
+            </p>
+
+            <!-- Cards -->
+            <div class="mt-12 grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+                <!-- Lesson Learned -->
+                <article
+                    class="group rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition overflow-hidden text-left reveal">
+                    <!-- Thumbnail -->
+                    <a target="_blank" rel="noopener noreferrer" aria-label="Open WGE LCTF write-up">
+                        <img src="assets/write-ups/lesson_learned.png" alt="SQl Injection"
+                            class="w-full h-40 object-cover group-hover:opacity-90 transition" loading="lazy" />
+                    </a>
+
+                    <!-- Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span>TryHackMe</span>
+                            <!-- <time datetime="2024-09-10">Sep 10, 2024</time> -->
+                        </div>
+
+                        <a href="https://tryhackme.com/room/lessonlearned" target="_blank" rel="noopener noreferrer"
+                            class="block mt-2">
+                            <h3 class="text-lg font-semibold group-hover:text-neon-400 transition">
+                                Lesson Learned?
+                            </h3>
+                        </a>
+
+                        <p class="mt-2 text-sm text-slate-300">
+                            A challenge focusing on web exploitation and careful analysis to uncover hidden flags.
+                        </p>
+
+                        <!-- Tags -->
+                        <div class="mt-3 flex gap-2 text-xs flex-wrap">
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">Web
+                                Exploitation</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">SQL
+                                Injection</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">Brute-force</span>
+                        </div>
+
+                        <!-- Links -->
+                        <div class="mt-4 flex gap-3 items-center">
+                            <a class="text-sm text-neon-400 hover:underline"
+                                href="https://medium.com/@mhammedelmhalawy/lesson-learned-ctf-tryhackme-writeup-d82418af9a2b"
+                                target="_blank" rel="noopener noreferrer">Read →</a>
+
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Breaking RSA. -->
+                <article
+                    class="group rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition overflow-hidden text-left reveal">
+                    <!-- Thumbnail -->
+                    <a target="_blank" rel="noopener noreferrer" aria-label="Open WGE LCTF write-up">
+                        <img src="assets/write-ups/breaking_rsa_.png"
+                            alt="WGE LCTF cover: exploitation and privilege escalation"
+                            class="w-full h-40 object-cover group-hover:opacity-90 transition" loading="lazy" />
+                    </a>
+
+                    <!-- Content -->
+                    <div class="p-6">
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span>TryHackMe</span>
+                            <!-- <time datetime="2024-09-10">Sep 10, 2024</time> -->
+                        </div>
+
+                        <a href="https://tryhackme.com/room/breakrsa" target="_blank" rel="noopener noreferrer"
+                            class="block mt-2">
+                            <h3 class="text-lg font-semibold group-hover:text-neon-400 transition">
+                                Breaking RSA. </h3>
+                        </a>
+
+                        <p class="mt-2 text-sm text-slate-300">
+                            A cryptography challenge focused on analyzing and breaking RSA encryption.
+                        </p>
+
+                        <!-- Tags -->
+                        <div class="mt-3 flex gap-2 text-xs flex-wrap">
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">Rsa
+                                Algorithm</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">cryptography</span>
+                            <span
+                                class="px-2 py-1 rounded-lg bg-neon-400/10 text-neon-400 border border-neon-400/20">Encryption</span>
+                        </div>
+
+                        <!-- Links -->
+                        <div class="mt-4 flex gap-3 items-center">
+                            <a class="text-sm text-neon-400 hover:underline"
+                                href="https://medium.com/@mhammedelmhalawy/tryhackme-breaking-rsa-write-up-c0343e279ab2"
+                                target="_blank" rel="noopener noreferrer">Read →</a>
+
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Write-ups Profile-->
+            <div class="mt-10">
+                <a href="https://medium.com/@mhammedelmhalawy"
+                    class="inline-block px-6 py-3 rounded-2xl bg-neon-400 text-base-900 font-semibold shadow-[0_8px_30px_rgba(34,255,170,0.12)] hover:shadow-glow transition"
+                    target="_blank" rel="noopener noreferrer">
+                    Browse all →
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Services -->
+    <section id="services" class="py-20 border-t border-white/5 reveal">
+        <div class="absolute inset-0 matrix-bg"></div>
+        <div class="max-w-6xl mx-auto px-4 text-center reveal">
+            <!-- Title -->
+            <h2 class="text-3xl md:text-4xl font-bold reveal">
+                Services <span class="text-neon-400">& </span>Expertise
+            </h2>
+            <p class="mt-3 text-slate-300 max-w-2xl mx-auto reveal">
+                Helping organizations strengthen their security posture through
+                <span class="font-semibold">penetration testing, incident response,</span>
+                and <span class="font-semibold">digital forensics</span>.
+            </p>
+
+            <!-- Services Cards -->
+            <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+
+                <!-- Penetration Testing -->
+                <div
+                    class="p-6 rounded-2xl bg-white/5 border border-white/20 hover:shadow-neon-blue hover:border-neon-400/50 transition group text-center reveal">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-blue-500/10 text-blue-400 mb-4 mx-auto transition-transform group-hover:scale-110">
+                        <!-- Font Awesome: key + wrench -->
+                        <i class="fas fa-user-secret fa-lg"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg text-white">Penetration Testing</h3>
+                    <ul class="mt-3 text-sm text-slate-300 text-left list-disc list-inside space-y-1">
+                        <li>Web & API Security (OWASP Top 10)</li>
+                        <li>Network Assessments & AD Testing</li>
+                        <li>Secure Code Review</li>
+                    </ul>
+                </div>
+
+                <!-- Incident Response -->
+                <div
+                    class="p-6 rounded-2xl bg-white/5 border border-white/20 hover:shadow-neon-red hover:border-neon-400/50 transition group text-center reveal">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-red-500/10 text-red-400 mb-4 mx-auto transition-transform group-hover:scale-110">
+                        <!-- Font Awesome: shield-alt + exclamation -->
+                        <i class="fas fa-shield-alt fa-lg"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg text-white">Incident Response</h3>
+                    <ul class="mt-3 text-sm text-slate-300 text-left list-disc list-inside space-y-1">
+                        <li>Rapid Detection & Containment</li>
+                        <li>Log & Event Analysis</li>
+                        <li>Threat Hunting Support</li>
+                    </ul>
+                </div>
+
+                <!-- Digital Forensics -->
+                <div
+                    class="p-6 rounded-2xl bg-white/5 border border-white/20 hover:shadow-neon-green hover:border-neon-400/50 transition group text-center reveal">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-green-500/10 text-green-400 mb-4 mx-auto transition-transform group-hover:scale-110">
+                        <!-- Font Awesome: search + file -->
+                        <i class="fas fa-search fa-lg"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg text-white">Digital Forensics</h3>
+                    <ul class="mt-3 text-sm text-slate-300 text-left list-disc list-inside space-y-1">
+                        <li>Disk, Memory & Log Analysis</li>
+                        <li>Malware Investigation</li>
+                        <li>Evidence Reporting</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Tailwind Custom Shadows -->
+            <style>
+                .shadow-neon-blue {
+                    box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+                }
+
+                .shadow-neon-red {
+                    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+                }
+
+                .shadow-neon-green {
+                    box-shadow: 0 0 20px rgba(34, 197, 94, 0.6);
+                }
+            </style>
+
+            <!-- Font Awesome CDN -->
+            <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+
+
+            <!-- CTA -->
+            <div class="mt-10">
+                <a href="mailto:mhammedelmhalawy@gmail.com?subject=Cybersecurity%20Services%20Inquiry"
+                    class="inline-block px-6 py-3 rounded-2xl bg-neon-400 text-base-900 font-semibold shadow-[0_8px_30px_rgba(34,255,170,0.12)] hover:shadow-glow transition"
+                    aria-label="Contact me about services">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Socials -->
+    <section id="socials" class="py-20 border-t border-white/5 reveal">
+        <div class="absolute inset-0 matrix-bg"></div>
+        <div class="max-w-6xl mx-auto px-4 text-center reveal">
+            <h1 class="text-3xl md:text-4xl font-extrabold reveal">Socials <span class="text-neon-400">& </span>
+                Profiles</h1>
+            <p class="mt-3 text-slate-300">Follow and connect with me across platforms.</p>
+
+            <div class="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6 reveal">
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/mohamed-elmhalawy/" target="_blank" rel="noopener"
+                    class="group flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-neon-400/10 group-hover:bg-neon-400/20 mb-3">
+                        <i class="fab fa-linkedin-in text-neon-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">LinkedIn</h3>
+                    <p class="text-sm text-slate-400">Professional Profile</p>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/Mohamed-Elmhalawy" target="_blank" rel="noopener"
+                    class="group flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-neon-400/10 group-hover:bg-neon-400/20 mb-3">
+                        <i class="fab fa-github text-neon-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">GitHub</h3>
+                    <p class="text-sm text-slate-400">Code & Projects</p>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:mhammedelmhalawy@gmail.com"
+                    class="group flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-neon-400/10 group-hover:bg-neon-400/20 mb-3">
+                        <i class="fas fa-envelope text-neon-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Email</h3>
+                    <p class="text-sm text-slate-400">Get in Touch</p>
+                </a>
+
+                <!-- Medium -->
+                <a href="https://medium.com/@mhammedelmhalawy" target="_blank" rel="noopener"
+                    class="group flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-neon-400/10 group-hover:bg-neon-400/20 mb-3">
+                        <i class="fab fa-medium text-neon-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">Medium</h3>
+                    <p class="text-sm text-slate-400">Articles & Blog</p>
+                </a>
+
+                <!-- TryHackMe -->
+                <a href="https://tryhackme.com/p/Mohamedx3" target="_blank" rel="noopener"
+                    class="group flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-neon-400/10 group-hover:bg-neon-400/20 mb-3">
+                        <i class="fas fa-terminal text-neon-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">TryHackMe</h3>
+                    <p class="text-sm text-slate-400">Top 2% Worldwide</p>
+                </a>
+
+                <!-- CyberTalents -->
+                <a href="https://cybertalents.com/members/Mohamedx3/profile" target="_blank" rel="noopener"
+                    class="group flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-neon-400/10 group-hover:bg-neon-400/20 mb-3">
+                        <i class="fas fa-flag text-neon-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">CyberTalents</h3>
+                    <p class="text-sm text-slate-400">CTF Player</p>
+                </a>
+
+
+                <!-- LetsDefend -->
+                <a href="https://app.letsdefend.io/user/Mohamedx3" target="_blank" rel="noopener"
+                    class="group flex flex-col items-center p-6 rounded-2xl bg-white/5 border border-white/10 hover:border-neon-400/40 transition">
+                    <div
+                        class="w-14 h-14 flex items-center justify-center rounded-full bg-neon-400/10 group-hover:bg-neon-400/20 mb-3">
+                        <i class="fas fa-shield-alt text-neon-400 text-2xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-lg">LetsDefend</h3>
+                    <p class="text-sm text-slate-400">Cybersecurity Challenges</p>
+                </a>
+
+
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 border-t border-white/5 reveal">
+        <div class="absolute inset-0 matrix-bg"></div>
+        <div class="max-w-6xl mx-auto px-4 text-center reveal">
+            <h2 class="text-3xl md:text-4xl font-bold">Get in Touch</h2>
+            <p class="mt-3 text-slate-300">
+                Interested in working together? Reach out through any of the links below.
+            </p>
+
+            <!-- Social Icons -->
+            <div class="mt-8 flex justify-center gap-6 reveal">
+                <!-- Email -->
+                <a href="mailto:mhammedelmhalawy@gmail.com"
+                    class="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:border-neon-400/40 hover:text-neon-400 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </a>
+
+
+                <!-- GitHub -->
+                <a href="https://github.com/Mohamed-Elmhalawy" target="_blank" rel="noopener"
+                    class="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:border-neon-400/40 hover:text-neon-400 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                        <path fill-rule="evenodd"
+                            d="M12 .5C5.65.5.5 5.65.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2.1c-3.2.7-3.9-1.4-3.9-1.4-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1 3 .8.1-.7.4-1 .7-1.2-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.3 1.1-3.1-.1-.3-.5-1.4.1-2.8 0 0 .9-.3 3.1 1.1.9-.2 1.9-.3 2.9-.3 1 0 2 .1 2.9.3 2.2-1.4 3.1-1.1 3.1-1.1.6 1.4.2 2.5.1 2.8.7.8 1.1 1.8 1.1 3.1 0 4.5-2.8 5.5-5.5 5.8.4.3.7.9.7 1.9v2.9c0 .3.2.7.8.6A10.9 10.9 0 0023.5 12C23.5 5.65 18.35.5 12 .5z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/mohamed-elmhalawy/" target="_blank" rel="noopener"
+                    class="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 hover:border-neon-400/40 hover:text-neon-400 transition">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s2 .9 2 2zM1 8.5h4V23H1zM8.5 8.5h3.8v2h.1c.5-.9 1.7-2 3.5-2 3.8 0 4.5 2.5 4.5 5.8V23h-4v-7.3c0-1.7 0-3.9-2.4-3.9-2.4 0-2.8 1.8-2.8 3.8V23h-4V8.5z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="py-6 border-t border-white/10">
+        <div class="max-w-6xl mx-auto px-4 text-center text-sm text-slate-400">
+            © <span id="year"></span> Mohamed Elmhalawy. All rights reserved.
+        </div>
+    </footer>
+
+
+    <script>
+        // Automatically update the year in the footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Reveal elements on scroll
+        function onScroll() {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 60) {
+                    el.classList.add('show');
+                }
+            });
+        }
+
+        // Run the function on page load and scroll
+        window.addEventListener('load', onScroll);
+        document.addEventListener('scroll', onScroll, { passive: true });
+
+        // Change active nav link color on click
+        const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active-tab')); // Remove green color from all links
+                link.classList.add('active-tab'); // Add green color to the clicked link
+            });
+        });
+
+    </script>
+
+
+</body>
+
+</html>
